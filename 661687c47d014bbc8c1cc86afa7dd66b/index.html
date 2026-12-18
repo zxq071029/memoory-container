@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>老旧院落 · 记忆容器 | 数字资源库</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --cream:#F3E9D7;
+  --cream-2:#EDE0C8;
+  --blue:#8CA3A8;
+  --brick:#B5654A;
+  --brown:#4A3B2E;
+  --ink:#3A2F26;
+  --paper:#FBF6EC;
+  --line:#D9C7A7;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--paper);color:var(--ink);line-height:1.8;
+}
+h1,h2,h3,.serif{font-family:"Noto Serif SC",serif;}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+
+/* ===== 顶部导航 ===== */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(74,59,46,.96);
+  box-shadow:0 2px 12px rgba(0,0,0,.18);
+}
+.nav-inner{
+  max-width:1080px;margin:0 auto;padding:0 20px;
+  display:flex;align-items:center;gap:18px;overflow-x:auto;
+}
+.nav-brand{color:var(--cream);font-weight:700;white-space:nowrap;padding:14px 0;font-family:"Noto Serif SC",serif;}
+.nav-links{display:flex;gap:4px;overflow-x:auto;}
+.nav-links a{
+  color:var(--cream-2);font-size:14px;padding:14px 12px;white-space:nowrap;
+  border-bottom:2px solid transparent;transition:.2s;
+}
+.nav-links a:hover{color:#fff;border-bottom-color:var(--brick);}
+
+/* ===== 封面 ===== */
+header.hero{
+  background:
+    linear-gradient(rgba(74,59,46,.62),rgba(74,59,46,.72)),
+    url("assets/oldhouse.jpeg") center/cover no-repeat;
+  color:var(--cream);text-align:center;padding:110px 24px 90px;
+}
+.hero .en{letter-spacing:.4em;font-size:14px;opacity:.8;margin-bottom:18px;}
+.hero h1{font-size:clamp(34px,6vw,54px);font-weight:900;margin-bottom:16px;letter-spacing:.06em;}
+.hero .sub{font-size:clamp(16px,2.6vw,20px);opacity:.92;margin-bottom:10px;}
+.hero .tagline{font-size:14px;opacity:.75;margin-top:24px;}
+.hero .scroll-hint{margin-top:34px;font-size:13px;opacity:.7;}
+
+/* ===== 通用板块 ===== */
+section{max-width:1080px;margin:0 auto;padding:70px 24px;}
+.sec-head{margin-bottom:34px;}
+.sec-head .num{
+  display:inline-block;font-size:13px;letter-spacing:.25em;color:var(--brick);
+  border:1px solid var(--brick);border-radius:20px;padding:3px 14px;margin-bottom:14px;
+}
+.sec-head h2{font-size:clamp(24px,3.6vw,32px);color:var(--brown);}
+.sec-head p{margin-top:10px;color:#6B5A49;max-width:720px;}
+
+.grid{display:grid;gap:22px;}
+.g3{grid-template-columns:repeat(3,1fr);}
+.g2{grid-template-columns:repeat(2,1fr);}
+.g4{grid-template-columns:repeat(4,1fr);}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:24px;box-shadow:0 4px 16px rgba(74,59,46,.08);
+}
+.card h3{font-size:18px;color:var(--brown);margin-bottom:10px;}
+.card p{font-size:14.5px;color:#5E4E3E;}
+.card .icon{font-size:26px;margin-bottom:12px;}
+
+.figure{
+  border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  background:#fff;box-shadow:0 6px 20px rgba(74,59,46,.12);cursor:zoom-in;
+}
+.figure img{width:100%;height:260px;object-fit:cover;transition:.3s;}
+.figure:hover img{transform:scale(1.04);}
+.figure figcaption{padding:12px 16px;font-size:13.5px;color:#6B5A49;background:#fff;}
+
+.note{
+  margin-top:24px;background:var(--cream);border-left:4px solid var(--brick);
+  border-radius:0 12px 12px 0;padding:18px 22px;font-size:15px;color:var(--brown);
+}
+
+/* 点位可点击 */
+.point{
+  background:#fff;border:1px dashed var(--blue);border-radius:14px;padding:20px;
+  cursor:pointer;transition:.2s;
+}
+.point:hover{background:var(--cream);border-color:var(--brick);}
+.point h3{font-size:17px;color:var(--brown);margin-bottom:8px;}
+.point p{font-size:14px;color:#5E4E3E;}
+.point .more{margin-top:10px;font-size:13px;color:var(--brick);}
+
+/* 流程 */
+.flow{display:flex;flex-wrap:wrap;gap:14px;align-items:center;}
+.flow-step{
+  flex:1 1 150px;background:var(--brown);color:var(--cream);border-radius:14px;padding:18px;text-align:center;
+}
+.flow-step .idx{font-size:12px;letter-spacing:.2em;opacity:.75;}
+.flow-step .txt{font-size:15px;margin-top:6px;}
+.flow-arrow{font-size:22px;color:var(--brick);}
+
+/* 色卡 */
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:10px;}
+.swatch{border-radius:14px;overflow:hidden;border:1px solid var(--line);}
+.swatch .chip{height:90px;}
+.swatch .meta{padding:12px 14px;background:#fff;font-size:13px;}
+.swatch .meta b{display:block;color:var(--brown);}
+.swatch .meta span{color:#7A6A58;font-size:12px;}
+
+/* 标签 */
+.tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;}
+.tag{
+  background:var(--cream);border:1px solid var(--line);border-radius:30px;
+  padding:8px 18px;font-size:14px;color:var(--brown);
+}
+
+/* 清单 */
+.checklist{list-style:none;}
+.checklist li{
+  padding:14px 16px 14px 46px;position:relative;border-bottom:1px solid var(--line);font-size:15px;
+}
+.checklist li::before{
+  content:"✓";position:absolute;left:16px;top:14px;width:22px;height:22px;border-radius:50%;
+  background:var(--brick);color:#fff;text-align:center;line-height:22px;font-size:13px;
+}
+
+/* 价值 */
+.value-card{border-top:4px solid var(--brick);}
+.value-card h3{color:var(--brick);}
+
+/* ===== 二维码区 ===== */
+.qr-section{background:var(--brown);color:var(--cream);text-align:center;padding:60px 24px;}
+.qr-section h2{font-size:24px;margin-bottom:10px;}
+.qr-section p{font-size:14px;opacity:.8;margin-bottom:26px;}
+.qr-box{
+  display:inline-block;background:#fff;padding:18px;border-radius:20px;
+  box-shadow:0 8px 28px rgba(0,0,0,.3);
+}
+.qr-box img{width:180px;height:180px;}
+.qr-box .qtext{margin-top:10px;font-size:12px;color:#6B5A49;}
+
+footer{text-align:center;padding:26px 20px;font-size:12.5px;color:#8A7966;background:var(--cream);}
+
+/* ===== 模态框 ===== */
+.modal{
+  position:fixed;inset:0;background:rgba(40,30,22,.72);z-index:100;
+  display:none;align-items:center;justify-content:center;padding:24px;
+}
+.modal.open{display:flex;}
+.modal-box{
+  background:var(--paper);border-radius:18px;max-width:560px;width:100%;
+  padding:28px;position:relative;max-height:82vh;overflow-y:auto;
+}
+.modal-box h3{color:var(--brown);margin-bottom:12px;font-size:20px;}
+.modal-box p{font-size:15px;color:#5E4E3E;}
+.modal-box img{border-radius:12px;margin:10px 0;}
+.modal-close{
+  position:absolute;top:14px;right:16px;width:32px;height:32px;border:none;border-radius:50%;
+  background:var(--cream);color:var(--brown);font-size:18px;cursor:pointer;
+}
+.modal-close:hover{background:var(--brick);color:#fff;}
+
+/* 回到顶部 */
+#toTop{
+  position:fixed;right:22px;bottom:26px;width:44px;height:44px;border-radius:50%;
+  background:var(--brick);color:#fff;border:none;font-size:20px;cursor:pointer;display:none;
+  box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:60;
+}
+#toTop.show{display:block;}
+
+@media(max-width:820px){
+  .g3,.g4,.swatches{grid-template-columns:repeat(2,1fr);}
+  .g2{grid-template-columns:1fr;}
+  .flow{flex-direction:column;}
+  .flow-arrow{transform:rotate(90deg);}
+}
+@media(max-width:520px){
+  .g3,.g4,.swatches{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 导航 ===== -->
+<nav>
+  <div class="nav-inner">
+    <span class="nav-brand">记忆容器</span>
+    <div class="nav-links">
+      <a href="#bg">背景</a>
+      <a href="#idea">立意</a>
+      <a href="#case">案例</a>
+      <a href="#asset">资产</a>
+      <a href="#interact">交互</a>
+      <a href="#style">风格</a>
+      <a href="#tool">分工</a>
+      <a href="#value">价值</a>
+      <a href="#summary">总结</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== 封面 ===== -->
+<header class="hero">
+  <div class="en">MEMORY CONTAINER</div>
+  <h1>老旧院落 · 记忆容器</h1>
+  <div class="sub">数字交互动画作品策划方案 · 数字资源库</div>
+  <div class="tagline">一座院子，一批物件，一段段口述故事，共同构成可被再次走进的记忆空间</div>
+  <div class="scroll-hint">↓ 向下浏览全部选题资料</div>
+</header>
+
+<!-- ===== 01 选题背景 ===== -->
+<section id="bg">
+  <div class="sec-head">
+    <span class="num">01 · 选题背景</span>
+    <h2>城市更新中，院落记忆悄然流失</h2>
+  </div>
+  <div class="grid g2">
+    <figure class="figure" data-modal="bg-img">
+      <img src="assets/oldhouse.jpeg" alt="傍晚老旧院落">
+      <figcaption>傍晚时分，晾晒的衣物与旧楼街巷，正是正在淡去的生活片段</figcaption>
+    </figure>
+    <div class="grid g3" style="gap:16px;">
+      <div class="card">
+        <div class="icon">🏙️</div>
+        <h3>时代背景</h3>
+        <p>城市更新与拆迁改造不断推进，承载几代人生活的老旧院落逐步退出日常舞台。</p>
+      </div>
+      <div class="card">
+        <div class="icon">🍂</div>
+        <h3>记忆流失</h3>
+        <p>邻里闲谈、纳凉下棋、老物件与生活场景随之散落，一旦消失便难以复原。</p>
+      </div>
+      <div class="card">
+        <div class="icon">🧩</div>
+        <h3>现实痛点</h3>
+        <p>相关记忆多停留在个人脑中，呈现碎片化状态，缺少系统的数字化留存与展示渠道。</p>
+      </div>
+    </div>
+  </div>
+  <div class="note">老院落里追逐玩耍的孩子，是正在淡去的生活片段。</div>
+</section>
+
+<!-- ===== 02 选题立意 ===== -->
+<section id="idea">
+  <div class="sec-head">
+    <span class="num">02 · 选题立意</span>
+    <h2>院落，是存放烟火记忆的“容器”</h2>
+    <p>作品不做单纯的复古怀旧，而是以院落为载体，用数字方式保存普通人的生活痕迹与情感温度，让市井乡愁被看见、被触碰。</p>
+  </div>
+  <div class="grid g2">
+    <figure class="figure" data-modal="idea-img">
+      <img src="assets/details.jpeg" alt="旧墙与老物件">
+      <figcaption>斑驳旧墙、锈迹电表箱与攀援藤蔓，都是记忆容器里的藏品</figcaption>
+    </figure>
+    <div class="card">
+      <h3>核心主张</h3>
+      <p>以院落为“容器”，收纳附着在老物件、邻里人物与生活场景之上的个体记忆；观众通过点击与探索，重新走进一座被保存下来的老院子。</p>
+      <div class="tags">
+        <span class="tag">留住市井温情</span>
+        <span class="tag">留存普通人乡愁</span>
+        <span class="tag">可交互动画作品</span>
+      </div>
+    </div>
+  </div>
+  <div class="note">老物件，是记忆容器里的一件件珍贵藏品。</div>
+</section>
+
+<!-- ===== 03 案例调研与创新 ===== -->
+<section id="case">
+  <div class="sec-head">
+    <span class="num">03 · 案例调研与创新</span>
+    <h2>借鉴同类数字记忆项目，补上“个人记忆”这一环</h2>
+  </div>
+  <div class="grid g2">
+    <figure class="figure" data-modal="case-img">
+      <img src="assets/street.jpeg" alt="老街市井街道">
+      <figcaption>老街商铺与往来行人，是城市记忆最日常的切片</figcaption>
+    </figure>
+    <div class="grid" style="gap:16px;">
+      <div class="card">
+        <h3>同类参考与现状</h3>
+        <p><b>参考方向：</b>老城 AR 漫游、城市记忆数字展馆、旧街巷动态插画、怀旧互动小程序。</p>
+        <p style="margin-top:8px;"><b>可取之处：</b>把老场景可视化，观众可点击触发对应的小故事。</p>
+        <p style="margin-top:8px;"><b>普遍不足：</b>偏重风景与建筑呈现，缺少附着在物件上的普通人个人记忆。</p>
+      </div>
+      <div class="card">
+        <h3>本案创新点</h3>
+        <p>把居民口述的小故事与老物件，绑定到院落空间的具体点位上；观众点击场景中的一件物件，即可读到背后的人和事，让记忆与空间相互呼应。</p>
+        <p style="margin-top:8px;color:var(--brick);">从“看风景”转向“听人的故事”，是本方案区别于同类作品的关键。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 内容与资产 ===== -->
+<section id="asset">
+  <div class="sec-head">
+    <span class="num">04 · 内容与资产</span>
+    <h2>作品由四类数字资产共同搭建而成</h2>
+  </div>
+  <div class="grid g4">
+    <div class="card">
+      <div class="icon">🏠</div>
+      <h3>场景手绘</h3>
+      <p>灰砖老楼、围墙、大树、长椅、老式自行车、旧信箱等院落环境元素。</p>
+    </div>
+    <div class="card">
+      <div class="icon">🫖</div>
+      <h3>物件素材</h3>
+      <p>搪瓷缸、蒲扇、旧菜篮、老式电表、晾衣绳等可点击的记忆物件。</p>
+    </div>
+    <div class="card">
+      <div class="icon">🧑‍🤝‍🧑</div>
+      <h3>人物素材</h3>
+      <p>邻里人物形象，包括纳凉闲谈、买菜归家、小孩追逐等日常动作。</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎵</div>
+      <h3>音频资产</h3>
+      <p>蝉鸣、摇蒲扇声、老式收音机、邻里闲聊等环境与生活音效。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 05 交互逻辑 ===== -->
+<section id="interact">
+  <div class="sec-head">
+    <span class="num">05 · 交互逻辑</span>
+    <h2>自由探索院落，点击物件触发记忆</h2>
+  </div>
+  <div class="flow">
+    <div class="flow-step"><div class="idx">STEP 1</div><div class="txt">进入院落主场景</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="idx">STEP 2</div><div class="txt">自由点击记忆点位</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="idx">STEP 3</div><div class="txt">触发故事与音效动画</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="idx">STEP 4</div><div class="txt">返回院落全景</div></div>
+  </div>
+
+  <div class="sec-head" style="margin-top:40px;margin-bottom:20px;">
+    <h3 style="font-size:19px;color:var(--brown);">典型记忆点位示例（点击查看故事）</h3>
+  </div>
+  <div class="grid g3">
+    <div class="point" data-modal="p1">
+      <h3>🪑 老藤椅</h3>
+      <p>触发老奶奶坐在椅上纳凉、讲述往事的小动画。</p>
+      <div class="more">点击展开点位故事 →</div>
+    </div>
+    <div class="point" data-modal="p2">
+      <h3>📮 老信箱</h3>
+      <p>呈现过去邻里等待来信、取信回家的画面片段。</p>
+      <div class="more">点击展开点位故事 →</div>
+    </div>
+    <div class="point" data-modal="p3">
+      <h3>👕 晾衣绳</h3>
+      <p>旧衣物随风飘动，浮现邻里在院中相互招呼的文字。</p>
+      <div class="more">点击展开点位故事 →</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 06 风格设定 ===== -->
+<section id="style">
+  <div class="sec-head">
+    <span class="num">06 · 风格设定</span>
+    <h2>暖调手绘复古，节奏舒缓安静</h2>
+  </div>
+  <div class="grid g2">
+    <figure class="figure" data-modal="style-img">
+      <img src="assets/building.jpeg" alt="老旧居民楼外立面">
+      <figcaption>老旧楼体斑驳的肌理，奠定全稿温情怀旧的基调</figcaption>
+    </figure>
+    <div class="grid" style="gap:16px;">
+      <div class="card">
+        <h3>美术表现</h3>
+        <p>采用低饱和手绘肌理风，线条柔和、质感朴素，不追求写实照片效果。</p>
+      </div>
+      <div class="card">
+        <h3>色彩质感</h3>
+        <p>以米黄、灰蓝、砖红为主色，模拟老胶片般温暖而略带泛黄的质感。</p>
+      </div>
+      <div class="card">
+        <h3>节奏氛围</h3>
+        <p>动画节奏舒缓，整体安静怀旧，不使用快节奏、强刺激的剪辑与音效。</p>
+      </div>
+    </div>
+  </div>
+  <div class="swatches">
+    <div class="swatch"><div class="chip" style="background:#F3E9D7;"></div><div class="meta"><b>米黄</b><span>#F3E9D7</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#8CA3A8;"></div><div class="meta"><b>灰蓝</b><span>#8CA3A8</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#B5654A;"></div><div class="meta"><b>砖红</b><span>#B5654A</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#4A3B2E;"></div><div class="meta"><b>深褐</b><span>#4A3B2E</span></div></div>
+  </div>
+</section>
+
+<!-- ===== 07 工具与分工 ===== -->
+<section id="tool">
+  <div class="sec-head">
+    <span class="num">07 · 工具与分工</span>
+    <h2>分阶段选用工具，完成资产到交互的落地</h2>
+  </div>
+  <div class="grid g3">
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h3>资产绘制</h3>
+      <p>使用 Illustrator、Photoshop 绘制院落场景、物件与人物等数字资产。</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎬</div>
+      <h3>动画制作</h3>
+      <p>使用 Animate、After Effects 完成风吹叶动、衣物飘动等动态与氛围动画。</p>
+    </div>
+    <div class="card">
+      <div class="icon">🕹️</div>
+      <h3>交互搭建</h3>
+      <p>用 Figma、易企秀搭建基础交互；进阶阶段可选用 Unity 实现场景交互。</p>
+    </div>
+  </div>
+  <div class="note">最终成品为一部 2–3 分钟、可点击探索的交互动画短片；本作业由个人按上述阶段独立推进。</div>
+</section>
+
+<!-- ===== 08 预期价值 ===== -->
+<section id="value">
+  <div class="sec-head">
+    <span class="num">08 · 预期价值</span>
+    <h2>从留存记忆到沉浸体验，再到实地延伸</h2>
+  </div>
+  <div class="grid g2">
+    <figure class="figure" data-modal="value-img">
+      <img src="assets/community.jpeg" alt="社区党群服务中心">
+      <figcaption>记忆成果可反哺社区，成为邻里交流与实地延伸的载体</figcaption>
+    </figure>
+    <div class="grid" style="gap:16px;">
+      <div class="card value-card">
+        <h3>文化价值</h3>
+        <p>以数字手段保存老旧院落的市井记忆，为城市留住一份微小而具体的乡愁。</p>
+      </div>
+      <div class="card value-card">
+        <h3>体验价值</h3>
+        <p>观众可主动探索场景、点开物件，沉浸式感受老院子的生活，而非被动观看视频。</p>
+      </div>
+      <div class="card value-card">
+        <h3>延伸可能</h3>
+        <p>后续可拓展 AR 形式，在残存的老院落实地扫码，查看对应的记忆动画。</p>
+      </div>
+    </div>
+  </div>
+  <div class="note">作品不止于怀旧展示，更希望成为一座可被走进、可被翻阅的线上记忆容器。</div>
+</section>
+
+<!-- ===== 09 总结与下一步 ===== -->
+<section id="summary">
+  <div class="sec-head">
+    <span class="num">09 · 总结与下一步</span>
+    <h2>把院落做成一座可翻阅的记忆容器</h2>
+    <p>本方案以老旧院落为记忆容器，用数字资产、动态动画与点击交互，留存普通人的市井生活与乡愁。</p>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>下一步计划</h3>
+      <ul class="checklist">
+        <li>细化手绘分镜，确定主场景构图与镜头节奏</li>
+        <li>走访院落，补充居民口述故事与老物件素材</li>
+        <li>完成场景、物件与人物数字资产绘制</li>
+        <li>调试各点位的交互触发、音效与动画衔接</li>
+      </ul>
+    </div>
+    <div class="card" style="background:var(--brown);color:var(--cream);">
+      <h3 style="color:var(--cream);">结语</h3>
+      <p style="color:var(--cream-2);">一座院子，一批物件，一段段口述故事，共同构成可被再次走进的记忆空间。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 二维码区（发布后回填） ===== -->
+<section class="qr-section" id="qr">
+  <h2>扫码进入数字资源库</h2>
+  <p>用手机扫描下方二维码，即可在移动端浏览本方案全部资料</p>
+  <div class="qr-box">
+    <div id="qrPlaceholder" style="width:180px;height:180px;display:flex;align-items:center;justify-content:center;color:#8A7966;font-size:13px;text-align:center;line-height:1.6;">部署到新托管后<br>在此填入新网址生成的二维码</div>
+    <div class="qtext">老旧院落 · 记忆容器</div>
+  </div>
+</section>
+
+<footer>老旧院落 · 记忆容器 —— 数字交互动画作品策划方案 · 课程作业数字资源库</footer>
+
+<!-- ===== 模态框 ===== -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<button id="toTop" title="回到顶部">↑</button>
+
+<script>
+// 模态框内容库
+var MODALS = {
+  "bg-img": { title:"选题背景 · 院落实景", img:"assets/oldhouse.jpeg", text:"城市更新不断推进，老旧院落逐步退出日常舞台。晾晒衣物、旧楼小巷与傍晚的光线，都是正在被遗忘的生活片段，需要被系统地留存下来。" },
+  "idea-img": { title:"记忆容器 · 老物件细节", img:"assets/details.jpeg", text:"斑驳墙面、锈蚀电表箱与攀援藤蔓，承载着具体年代的生活痕迹。作品将这些物件作为“藏品”，让观众在点击中读到物件背后的人和事。" },
+  "case-img": { title:"案例调研 · 市井街道", img:"assets/street.jpeg", text:"同类项目多偏重建筑与风景展示；本方案在此基础上强化附着于物件之上的普通人记忆，从“看风景”转向“听人的故事”。" },
+  "style-img": { title:"风格设定 · 老楼肌理", img:"assets/building.jpeg", text:"低饱和手绘肌理、柔和线条与朴素质感，配合米黄、灰蓝、砖红、深褐的暖调配色，营造安静怀旧的老胶片氛围。" },
+  "value-img": { title:"预期价值 · 社区载体", img:"assets/community.jpeg", text:"记忆成果可反哺社区，未来可结合 AR 在实地扫码查看记忆动画，让线上容器与线下院落相互呼应。" },
+  "p1": { title:"点位 · 老藤椅", text:"午后阳光落在老藤椅上，老奶奶摇着蒲扇坐下，缓缓讲起从前邻里互助、夏日乘凉的往事。触发时伴随蒲扇轻摇与蝉鸣音效，画面以柔和手绘动画呈现。" },
+  "p2": { title:"点位 · 老信箱", text:"铁皮信箱曾是邻里与远方亲人之间的纽带。点击后呈现居民等待来信、取信回家的片段，伴随纸张与信箱开合的轻响，回忆一段书信往来的年代。" },
+  "p3": { title:"点位 · 晾衣绳", text:"院中晾衣绳上旧衣物随风飘动，邻里在绳两头相互招呼、搭话。文字随衣物浮现在画面中，把日常寒暄的温情留在院落上空。" }
+};
+
+var modal = document.getElementById('modal');
+var modalContent = document.getElementById('modalContent');
+function openModal(key){
+  var m = MODALS[key]; if(!m) return;
+  var html = "<h3>"+m.title+"</h3>";
+  if(m.img) html += '<img src="'+m.img+'" alt="">';
+  html += "<p>"+m.text+"</p>";
+  modalContent.innerHTML = html;
+  modal.classList.add('open');
+}
+function closeModal(){ modal.classList.remove('open'); }
+document.querySelectorAll('[data-modal]').forEach(function(el){
+  el.addEventListener('click', function(){ openModal(el.getAttribute('data-modal')); });
+});
+document.getElementById('modalClose').addEventListener('click', closeModal);
+modal.addEventListener('click', function(e){ if(e.target===modal) closeModal(); });
+
+// 回到顶部
+var toTop = document.getElementById('toTop');
+window.addEventListener('scroll', function(){
+  toTop.classList.toggle('show', window.scrollY > 400);
+});
+toTop.addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+</script>
+</body>
+</html>
